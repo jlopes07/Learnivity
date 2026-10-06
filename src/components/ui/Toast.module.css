@@ -1,0 +1,121 @@
+.viewport {
+  position: fixed;
+  z-index: 100;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  .viewport {
+    right: 16px;
+    bottom: calc(var(--mobile-nav-height) + 16px);
+  }
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 14px 14px 16px;
+  border-radius: var(--radius);
+  background: rgba(19, 22, 40, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7);
+  animation: toast-in 420ms var(--ease) both;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+.body strong {
+  display: block;
+  font-size: 0.92rem;
+}
+.body p {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.close {
+  color: var(--text-subtle);
+  padding: 4px;
+  border-radius: 6px;
+}
+.close:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+.close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.success .icon {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.error .icon {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.info .icon {
+  background: rgba(96, 165, 250, 0.14);
+  color: var(--info);
+}
+.celebrate {
+  border-color: rgba(52, 211, 153, 0.4);
+  box-shadow:
+    0 20px 50px -15px rgba(0, 0, 0, 0.7),
+    0 0 40px -10px rgba(52, 211, 153, 0.45);
+}
+.celebrate .icon {
+  background: linear-gradient(135deg, #34d399, #2dd4bf);
+  color: #052e1c;
+  animation: pop 600ms var(--ease) both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.4) rotate(-20deg);
+  }
+  60% {
+    transform: scale(1.15) rotate(6deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

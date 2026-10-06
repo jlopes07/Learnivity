@@ -1,0 +1,146 @@
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  min-height: 100dvh;
+}
+
+.formSide {
+  display: flex;
+  flex-direction: column;
+  padding: 32px clamp(20px, 5vw, 64px);
+}
+
+.brand {
+  align-self: flex-start;
+}
+
+.formWrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.footer {
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+}
+
+.visualSide {
+  padding: 16px;
+}
+
+.visualInner {
+  position: relative;
+  height: 100%;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #070810;
+}
+
+.visualImage {
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.visualOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 10, 19, 0) 45%, rgba(9, 10, 19, 0.92) 85%);
+}
+
+.visualCopy {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 40px;
+}
+
+.visualCopy h2 {
+  font-size: clamp(1.6rem, 1rem + 1.6vw, 2.3rem);
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.visualCopy ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  color: var(--text-muted);
+}
+
+.visualCopy li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.visualCopy li svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+  .visualSide {
+    display: none;
+  }
+}
+
+/* ---------- Conteúdo dos formulários ---------- */
+.card {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: page-in 480ms var(--ease) both;
+}
+
+.heading h1 {
+  font-size: 1.9rem;
+  font-weight: 800;
+}
+
+.heading p {
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rowBetween {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -6px;
+}
+
+.link {
+  color: #b3a9ff;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: color var(--dur);
+}
+
+.link:hover {
+  color: #d4ceff;
+  text-decoration: underline;
+}
+
+.switch {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
